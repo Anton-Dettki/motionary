@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motionary Vim trainer</title>
+<meta name="claude:search" content="Motionary is a free trainer for Vim motions and editing. People read short lessons, solve endless generated exercises in a live in-browser editor, run ten-exercise practice rounds, look up keys and try things in a sandbox. It shows the shortest solution for each exercise and lights up keys on a large orange on-screen keyboard. Also known as a Vim tutor, Vim game or keyboard motion practice.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Rubik:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#learn">Motionary</a>
+  <nav aria-label="Main">
+    <a href="#learn">Lessons</a><a href="#practice">Practice</a><a href="#keys">Key list</a><a href="#sandbox">Sandbox</a>
+  </nav>
+</header>
+
+<main>
+  <aside id="list" aria-label="All lessons"></aside>
+  <div id="content">
+    <section id="intro"></section>
+    <section id="stage" hidden>
+      <div class="ask">
+        <p id="say" aria-live="polite"></p>
+        <div class="tools">
+          <button id="hint" type="button">Show keys</button>
+          <button id="restart" type="button">Restart</button>
+          <button id="skip" type="button">Skip</button>
+        </div>
+      </div>
+      <div id="panes">
+        <figure>
+          <figcaption>Editor</figcaption>
+          <div id="editor" class="code" tabindex="0" role="application" aria-label="Vim editor. Press keys to use it."></div>
+          <div id="status"><b id="mode"></b><span id="cmd"></span><span id="count"></span></div>
+        </figure>
+        <figure id="goalbox">
+          <figcaption>Goal</figcaption>
+          <div id="goal" class="code" aria-label="The text you are aiming for"></div>
+        </figure>
+      </div>
+      <div id="result" role="status"></div>
+    </section>
+    <section id="deck" aria-label="On-screen keyboard">
+      <div id="board"></div>
+      <p class="decknote"><span id="decktext"></span>
+        <label>Layout <select id="layout"><option value="us">US</option><option value="de">German (Mac)</option></select></label></p>
+    </section>
+    <section id="extra"></section>
+  </div>
+</main>
+
+<script src="vim.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
